@@ -77,7 +77,7 @@ npm run build                 # dist/ 用相對路徑，可打包進 App 離線�
 | 朗讀 | `src/lib/speech.ts` | 每一步旁邊有「唸這一步」，步驟卡有「唸給我聽」，點了才念，語速 0.85；App 內交給原生 TTS handler `tts`（WebView 沒有 speechSynthesis） |
 | 滑動確認 | `components/SlideConfirm.vue`、`CallButton.vue` | 撥電話、通知家人要滑到底（95%）；鍵盤／讀屏用按鈕替代（WCAG 2.5.7） |
 | 按偏偵測 | `src/lib/missTap.ts` | 點在按鈕外 24px 內或同一顆 600ms 內連點，30 秒內 3 次 → 問「要不要放大」，同意才改 |
-| 用講的 | `src/lib/voiceCommand.ts`、`voiceInput.ts` | 規則解析（不用模型）；App 內走裝置端辨識 handler `speech_to_text`（team-repo 分支 `feat/speech-to-text-handler`），也可以打字。收在「用講的」二級入口 |
+| 用講的 | `src/lib/voiceCommand.ts`、`voiceInput.ts` | 規則解析（不用模型）；App 內走裝置端辨識 handler `speech_to_text`（`lib/util/web_message_handler/speech_to_text_message_handler.dart`），也可以打字。收在「用講的」二級入口 |
 | 首頁與常走路線 | `src/views/HomeView.vue`、`src/lib/planner.ts`（`savedRoutes`、`checkRoute`） | 查過的路線記在這支手機，依次數排序；判定只看預排保養與異常公告 |
 | 地點搜尋 | `src/views/StationPicker.vue`、`src/lib/places.ts`、`public/data/places.json` | 地點資料人工查核官方網站整理（每筆有來源與查核日期）；最近的無障礙出入口用出入口座標算直線距離 |
 | 下一步卡片與求助階梯 | `src/views/TripView.vue`、`planner.ts`（`stepsOf`） | 卡片和行程節點一一對應；出發當下的規劃快照存在手機，之後查別的路線不影響 |
@@ -127,7 +127,7 @@ npm run build                 # dist/ 用相對路徑，可打包進 App 離線�
 | [OpenStreetMap](https://www.openstreetmap.org/copyright)（Overpass：臺北市、新北市的車站、醫院、公園、博物館、景點等的 `short_name`／`alt_name`） | ODbL 1.0，**© OpenStreetMap contributors** | 松菸、國圖、北科大… |
 | [內政部地政司 臺灣地區地名資料_具有地標意義公共設施類](https://data.gov.tw/dataset/40454) | 政府資料開放授權條款第 1 版 | 「別名」欄（AnotherName）：臺北車站＝北車、臺北市立動物園＝木柵動物園… |
 
-手寫詞典（`placeRules.ts` 的 `SHORTCUTS`）保留且優先：手寫的 key 整句命中直接定案；公開別名整句命中則與名稱比對一起排（可能列出多筆讓人選）。151 個手寫縮寫中 30 個（20%）公開資料也有、且指到同一目標；其餘多半是「地標 → 該搭到哪一站」的判斷（故宮 → 士林站），公開資料沒有。量測見 `docs/research/15_公開地名別名資料.md`。
+手寫詞典（`placeRules.ts` 的 `SHORTCUTS`）保留且優先：手寫的 key 整句命中直接定案；公開別名整句命中則與名稱比對一起排（可能列出多筆讓人選）。151 個手寫縮寫中 30 個（20%）公開資料也有、且指到同一目標；其餘多半是「地標 → 該搭到哪一站」的判斷（故宮 → 士林站），公開資料沒有。（團隊量測）
 
 資料品質處理：Big5 轉 UTF-8；圓山站坡道緯度漏小數點（`fixCoord()`）；站名寫法統一（`normStation()`）；松江南京站路線欄漏寫松山新店線，改以站碼判斷；每個請求重試 4 次、分頁抓完核對總數。
 
@@ -140,7 +140,7 @@ npm run build                 # dist/ 用相對路徑，可打包進 App 離線�
 路上說「到了」「再說一次」「找不到電梯」這類短句，由裝置端 embedding 模型判斷意圖（下一步、重複、求助、放大、上一步、暫停、繼續、結束）。**執行時不連任何雲端 API，斷網可用**。
 
 **在城市通 App 裡只有一顆向量模型（2026-11-08 起）**：網頁改向 App 的 `embed` handler 要向量，用的是 App「找服務」已載入的 **EmbeddingGemma 2 Text 270M**（Google，Apache-2.0，int4 QAT `.litertlm`，LiteRT-LM 裝置端推論；名稱、修訂版、SHA-256 見 App repo README「裝置端 AI 揭露」）。App 不再打包下表的 e5（`scripts/sync-app.mjs` 略過 `models/`、`ort/`）。下表的 e5 只用在一般瀏覽器部署，以及沒有 `embed` handler 的舊版 App。
-門檻依模型不同：意圖 e5 0.90／EmbeddingGemma 0.87；目的地 e5 0.86／EmbeddingGemma 0.93（都只用開發集選）。兩顆模型同一組題目的比較見 `docs/research/17_向量模型二選一.md`。
+門檻依模型不同：意圖 e5 0.90／EmbeddingGemma 0.87；目的地 e5 0.86／EmbeddingGemma 0.93（都只用開發集選）。
 
 | 項目 | 內容 |
 |---|---|

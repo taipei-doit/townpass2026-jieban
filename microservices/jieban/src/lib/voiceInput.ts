@@ -1,4 +1,4 @@
-// 語音輸入：在城市通 App 裡請原生端用「裝置端」語音辨識（Flutter handler `speech_to_text`，見 team-repo）；
+// 語音輸入：在城市通 App 裡請原生端用「裝置端」語音辨識（Flutter handler `speech_to_text`，見 App 的 `speech_to_text_message_handler.dart`）；
 // 一般瀏覽器只在開發時用 Web Speech API（Chrome 會送雲端辨識，Demo 不要用這條路）。
 
 type FlutterObject = {

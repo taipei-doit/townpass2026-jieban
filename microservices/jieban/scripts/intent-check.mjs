@@ -114,7 +114,7 @@ try {
   if (process.env.DUMP_DEV) (await import("node:fs")).writeFileSync(process.env.DUMP_DEV, JSON.stringify(dev.map(([t, y], i) => [t, y, rDev[i].intent, rDev[i].score, rDev[i].by])));
   if (load.maxGap > 200) { console.error("FAIL: warmIntent 期間主執行緒卡住 > 200 ms"); code = 1; }
   // 2026-11-08 看到盲測結果（正確 62%、反問 22%、做錯 16%）後改：反問是安全結果（會再問一次），
-  // 真正要擋的是「做錯動作」。原本的「正確率 ≥ 70%」沒過，照實記在 docs/research/12。
+  // 真正要擋的是「做錯動作」。原本的「正確率 ≥ 70%」沒過，照實記錄在團隊研究紀錄。
   const wrongRate = sHeld.wrong / sHeld.n;
   console.log("盲測：正確 %s%%、反問 %s%%、做錯動作 %s%%", (sHeld.acc * 100).toFixed(0), ((sHeld.unsure / sHeld.n) * 100).toFixed(0), (wrongRate * 100).toFixed(0));
   if (wrongRate > 0.2) { console.error("FAIL: heldout 做錯動作 > 20%"); code = 1; }

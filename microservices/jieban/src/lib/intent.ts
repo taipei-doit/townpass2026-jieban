@@ -13,7 +13,7 @@ type Pred = Intent | "unsure";
 // 門檻依開發集 scripts/intent-dev.json 選：0.90 與 0.91 做錯同為 3 句，0.90 反問較少（7% 對 12%）
 export const UNSURE_THRESHOLD = 0.9;
 /** 在城市通 App 裡改用 App 的 EmbeddingGemma 2（appEmbed.ts）時的門檻；同樣只用 intent-dev.json 選：
- *  開發集「正確 − 4×做錯」最高的區間是 0.50–0.87，取最保守的一端（docs/research/17）。 */
+ *  開發集「正確 − 4×做錯」最高的區間是 0.50–0.87，取最保守的一端。 */
 export const UNSURE_THRESHOLD_APP = 0.87;
 // e5 規定：範例句與查詢都要加 "query: " 前綴
 const PREFIX = "query: ";

@@ -1,10 +1,10 @@
 // 把建置好的網頁打包進城市通 App：dist/ → <App>/assets/web/mrt/，並在 pubspec.yaml 列出每個資料夾
 // （Flutter 的 assets 不會遞迴子資料夾）。App 用 InAppLocalhostServer 提供 http://localhost:8080/mrt/index.html。
-// 用法：npm run build && node scripts/sync-app.mjs [App 目錄，預設 ../../team-repo]
+// 用法：npm run build && node scripts/sync-app.mjs [App 目錄，預設 ../..（本 repo 根目錄）]
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 
-const app = resolve(process.argv[2] ?? "../../team-repo");
+const app = resolve(process.argv[2] ?? "../..");
 const dist = resolve("dist");
 const target = join(app, "assets", "web", "mrt");
 rmSync(target, { recursive: true, force: true });

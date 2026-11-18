@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>捷伴主視覺</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --brand: #5ab4c5; --brand-deep: #2f8a9b; --amber: #f5ba4b; --ink: #1f2a33; --muted: #4f5d6b; --paper: #f3f7f8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; font-family: 'Noto Sans TC', system-ui, sans-serif; }
+  .hero { width: 1600px; height: 900px; background: var(--paper); position: relative; overflow: hidden; display: grid; grid-template-columns: 520px 1fr; align-items: center; padding: 0 72px; }
+  .hero::before { content: ""; position: absolute; right: -160px; top: -200px; width: 900px; height: 900px; border-radius: 50%; background: rgba(90,180,197,0.14); }
+  .copy { position: relative; z-index: 1; }
+  .tag { display: inline-block; font-size: 20px; font-weight: 700; color: var(--brand-deep); background: #fff; border: 2px solid var(--brand); border-radius: 999px; padding: 10px 24px; margin-bottom: 28px; }
+  h1 { font-size: 92px; font-weight: 700; color: var(--ink); line-height: 1; letter-spacing: 0.02em; }
+  .sub { font-size: 36px; font-weight: 500; color: var(--brand-deep); margin: 20px 0 40px; }
+  ul { list-style: none; display: grid; gap: 16px; }
+  li { font-size: 24px; color: var(--muted); display: flex; gap: 14px; align-items: baseline; }
+  li b { color: var(--ink); font-weight: 700; min-width: 112px; }
+  .foot { margin-top: 44px; font-size: 18px; color: var(--muted); }
+  .foot span { color: var(--ink); font-weight: 700; }
+  .phones { position: relative; z-index: 1; height: 100%; }
+  .phone { position: absolute; width: 296px; padding: 12px; background: #1f2a33; border-radius: 46px; box-shadow: 0 0 0 2px #39454f inset; }
+  .phone img { display: block; width: 100%; border-radius: 36px; }
+  .phone .cap { position: absolute; left: 0; right: 0; bottom: -46px; text-align: center; font-size: 20px; font-weight: 700; color: var(--ink); }
+  .p1 { left: 4px; top: 140px; transform: rotate(-4deg); }
+  .p2 { left: 312px; top: 88px; z-index: 2; }
+  .p3 { left: 620px; top: 140px; transform: rotate(4deg); }
+</style>
+</head>
+<body>
+<div class="hero" id="hero">
+  <div class="copy">
+    <div class="tag">2026 臺北秋季程式設計節｜佳作</div>
+    <h1>捷伴</h1>
+    <p class="sub">一路有聲，出站無礙</p>
+    <ul>
+      <li><b>找服務</b>說一句話，找到對的市政服務</li>
+      <li><b>輔助使用</b>每個微服務都能放大字、單手操作</li>
+      <li><b>捷伴</b>避開保養電梯，陪輪椅族搭捷運</li>
+    </ul>
+    <p class="foot"><span>AI 全在手機上執行</span>・飛航模式也能用</p>
+  </div>
+  <div class="phones">
+    <div class="phone p1"><img src="../screenshots/01-jieban-home.png" alt=""><div class="cap">說要去哪</div></div>
+    <div class="phone p2"><img src="../screenshots/03-jieban-elevator-diagram.png" alt=""><div class="cap">電梯動線圖</div></div>
+    <div class="phone p3"><img src="../screenshots/05-a11y-xlarge-menu.png" alt=""><div class="cap">輔助選單</div></div>
+  </div>
+</div>
+</body>
+</html>

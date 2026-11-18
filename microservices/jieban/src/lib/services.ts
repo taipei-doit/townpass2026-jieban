@@ -1,4 +1,4 @@
-// 市政服務入口（public/data/services.json，查證紀錄見 docs/research/14）：依目的地種類挑最多 3 個按鈕。
+// 市政服務入口（public/data/services.json，每筆網址都查證過）：依目的地種類挑最多 3 個按鈕。
 // 原則：第一個是「出發前能少做一件事」（掛號、叫號、預約）。反映設施故障屬於路上，不放這裡。
 import { ref } from "vue";
 
@@ -40,7 +40,7 @@ function registerId(d: DestKind): string | null {
 
 // 「反映設施故障」(1999) 不放在出發前：事情發生在路上，移到行程的求助面板
 const GENERIC = ["metro-a11y-guide"];
-/** 目的地種類 → 服務 id 順序（docs/research/14 §2.3）。 */
+/** 目的地種類 → 服務 id 順序。 */
 function idsFor(d: DestKind | null): string[] {
   switch (d?.kind) {
     case "醫院":

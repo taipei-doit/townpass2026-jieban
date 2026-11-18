@@ -1,5 +1,7 @@
 # 捷伴：一路有聲，出站無礙
 
+![捷伴：說要去哪、電梯動線圖、輔助選單](docs/images/hero.png)
+
 【2026 臺北秋季程式設計節－城市通微服務大黑客松】佳作｜隊伍：得獎的是!?
 題目：01「用不了」（數位平權 × 友善共融）
 
@@ -38,30 +40,9 @@
 
 ### 2. 系統架構 / System Architecture
 
-```mermaid
-flowchart LR
-  subgraph Phone["手機（全部離線可用）"]
-    subgraph App["城市通 App（Flutter 3.47.6）"]
-      FS["找服務頁"]
-      A11Y["輔助層<br/>注入 tp-a11y.js"]
-      H["自訂 handler<br/>speech_to_text / tts / embed<br/>service_rank / a11y_settings"]
-      M["EmbeddingGemma 2 270M<br/>LiteRT-LM（裝置端）"]
-      SYS["系統語音辨識與朗讀<br/>Android SODA / iOS Speech"]
-    end
-    subgraph WV["WebView（App 內 localhost）"]
-      J["捷伴微服務<br/>Vue 3 + MapLibre"]
-      D[("打包的開放資料<br/>public/data/*.json")]
-      MS["其他微服務"]
-    end
-  end
-  OD["data.taipei / data.gov.tw<br/>Wikidata / OSM"] -- "建置時抓取" --> D
-  NLSC["國土測繪中心 EMAP 圖磚"] -- "建置時快取" --> J
-  A11Y -- "注入" --> J & MS
-  J & MS -- "postMessage" --> H
-  H --> M & SYS
-  FS --> M & SYS
-  J -. "選用：分享行程" .-> CF["Cloudflare Workers + KV<br/>（6 小時自動刪除）"]
-```
+![捷伴系統架構：開放資料在建置時打包進 App；輔助層注入微服務網頁；網頁透過自訂 handler 使用手機上的語意模型與系統語音](docs/images/architecture.png)
+
+圖的原始檔：`docs/images/architecture.html`（瀏覽器開啟即可修改）。選用的「分享行程」後端（Cloudflare Workers + KV）不在圖中。
 
 **主要技術堆疊（Tech Stack）**
 
@@ -318,7 +299,7 @@ Here are some quick setup guide.
 | 授權 | Apache-2.0：轉換版 repo 與基礎模型 [google/embeddinggemma-2](https://huggingface.co/google/embeddinggemma-2) 的 model card 都標示 `license: apache-2.0`、不需登入（2026-11-08 以 Hugging Face API 核對）。不是舊版 EmbeddingGemma 的 Gemma Terms of Use |
 | 廠牌 | Google（非中國廠牌；未使用 Qwen、DeepSeek、BGE 等） |
 
-**App 裡只有這一顆向量模型。** 捷運陪伴微服務（`assets/web/mrt/`）的語音指令與目的地語意搜尋也透過 `embed` handler（`lib/util/web_message_handler/embed_message_handler.dart`）共用同一個已載入的實例；網頁原本自帶的 multilingual-e5-small 不再打包進 App（只留給一般瀏覽器部署）。選它的量測：同一組題目上兩顆模型的比較見主工作區 `docs/research/17_向量模型二選一.md`。
+**App 裡只有這一顆向量模型。** 捷運陪伴微服務（`assets/web/mrt/`）的語音指令與目的地語意搜尋也透過 `embed` handler（`lib/util/web_message_handler/embed_message_handler.dart`）共用同一個已載入的實例；網頁原本自帶的 multilingual-e5-small 不再打包進 App（只留給一般瀏覽器部署）。選它的原因（同一組盲測題目比較 e5）：語音指令意圖正確率 81% 對 64%；找服務前 3 名兩者平手；目的地 60 句少對 3 句（都是保守回空，沒有配錯）。加上能和找服務共用同一份已載入的模型，網頁不必再帶 130 MB 的 e5 與 14 MB 的 WASM。
 
 **語音辨識與朗讀（手機系統元件，不打包、不連雲端）**
 

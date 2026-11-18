@@ -1,4 +1,4 @@
-// 出站之後最後一段：出口 → 目的地附近的斜坡、人行道淨寬、施工（public/data/lastmile.json，建置時快照；查證見 docs/research/14）。
+// 出站之後最後一段：出口 → 目的地附近的斜坡、人行道淨寬、施工（public/data/lastmile.json，建置時快照）。
 // 規則（doc 14 §1.5）：人行道淨寬 < 1.2 m 才提醒；施工只有「影響通行」且 60 m 內才警告；汽車斜坡不算。
 import { ref } from "vue";
 
