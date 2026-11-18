@@ -30,11 +30,11 @@
 
 | 捷伴首頁 | 路線結果 | 電梯動線圖 |
 |---|---|---|
-| <img src="docs/screenshots/01-jieban-home.png" width="240" alt="捷伴首頁：去一個地方、走常走的路"> | <img src="docs/screenshots/02-jieban-result.png" width="240" alt="路線結果：今天這趟可以走"> | <img src="docs/screenshots/03-jieban-elevator-diagram.png" width="240" alt="進站電梯動線示意圖，由上往下"> |
+| <img src="docs/screenshots/01-jieban-home.png" width="200" alt="捷伴首頁：去一個地方、走常走的路"> | <img src="docs/screenshots/02-jieban-result.png" width="200" alt="路線結果：今天這趟可以走"> | <img src="docs/screenshots/03-jieban-elevator-diagram.png" width="200" alt="進站電梯動線示意圖，由上往下"> |
 
 | 輔助層：浮動鈕 | 輔助層：特大字級選單 | 找服務：說「路燈壞了」 |
 |---|---|---|
-| <img src="docs/screenshots/04-a11y-normal.png" width="240" alt="微服務頁面右下角的輔助浮動鈕"> | <img src="docs/screenshots/05-a11y-xlarge-menu.png" width="240" alt="輔助選單：念這頁、用講的、字級與對比、換到左手"> | <img src="docs/screenshots/06-find-service-browser.png" width="240" alt="找服務搜尋路燈壞了，結果為有話要說"> |
+| <img src="docs/screenshots/04-a11y-normal.png" width="200" alt="微服務頁面右下角的輔助浮動鈕"> | <img src="docs/screenshots/05-a11y-xlarge-menu.png" width="200" alt="輔助選單：念這頁、用講的、字級與對比、換到左手"> | <img src="docs/screenshots/06-find-service-browser.png" width="200" alt="找服務搜尋路燈壞了，結果為有話要說"> |
 
 截圖為桌面 Chrome 以手機尺寸（390×844）拍攝的瀏覽器預覽。輔助層畫面用的是專案內的測試用模擬頁 `tool/a11y/demo/service.html`（臨櫃預約，模擬資料）。瀏覽器版的找服務只用關鍵字規則；在 App 內會再加上裝置端語意模型。
 
@@ -48,14 +48,14 @@
 
 | 類別 | 使用技術／版本 | 備註 |
 |---|---|---|
-| App | Flutter 3.47.6（FVM）、`flutter_inappwebview` | 以臺北市政府 [TownPass](https://github.com/taipei-doit/TownPass) 為基礎修改；Android 與 iOS 共用同一份程式。Android `minSdk` 30、arm64 |
-| 前端框架 | Vue 3.5 + TypeScript + Vite、Tailwind CSS 4 | 捷伴微服務，原始碼在 `microservices/jieban/`，建置後打包進 App 的 `assets/web/mrt/` |
-| 地圖 | MapLibre GL 6 + 國土測繪中心 EMAP 圖磚 | 開源地圖，不用 Google Maps；常用範圍的圖磚預先快取，斷網可看 |
-| 裝置端 AI | EmbeddingGemma 2 Text 270M（int4）＋ LiteRT-LM（`flutter_edge_ai` 2.5.5） | 語意搜尋，詳見「二、AI 使用聲明」 |
-| 語音 | `speech_to_text` 7.5.0（`onDevice: true`）、`flutter_tts` 4.2.5 | 呼叫手機系統的離線辨識與朗讀，不連雲端 |
-| 後端 | Cloudflare Workers + KV（免費方案） | **選用**，只用在「分享行程給家人」；其他功能都不需要後端 |
-| 資料庫 | 無 | 開放資料在建置時轉成 JSON 打包；使用者設定存在手機（SharedPreferences） |
-| 外部資料 | 臺北市資料大平臺、政府資料開放平臺、Wikidata、OpenStreetMap | 建置時抓取，執行時不連外；清單見「4. 功能說明」 |
+| App | Flutter 3.47.6、`flutter_inappwebview` | 修改自臺北市政府 [TownPass](https://github.com/taipei-doit/TownPass)；Android、iOS 共用 |
+| 前端 | Vue 3.5、TypeScript、Vite、Tailwind CSS 4 | 捷伴微服務，原始碼在 `microservices/jieban/` |
+| 地圖 | MapLibre GL 6、國土測繪中心 EMAP | 開源地圖；常用範圍圖磚預先快取 |
+| 裝置端 AI | EmbeddingGemma 2 270M、LiteRT-LM | 語意搜尋，見「二、AI 使用聲明」 |
+| 語音 | `speech_to_text` 7.5.0、`flutter_tts` 4.2.5 | 呼叫手機系統的離線辨識與朗讀 |
+| 後端 | Cloudflare Workers + KV | **選用**，只用在分享行程給家人 |
+| 資料庫 | 無 | 開放資料建置時轉成 JSON 打包 |
+| 外部資料 | data.taipei、data.gov.tw、Wikidata、OSM | 只在建置時抓取，清單見「4. 功能說明」 |
 
 ### 3. 安裝與執行方式 / Installation & Run
 
@@ -114,14 +114,35 @@ VITE_PUBLIC_URL=<網頁正式網址，用來產生家人連結>
 
 ### 4. 功能說明 / Features
 
-| 功能編號 | 功能名稱 | 簡述 | 資料來源描述 |
-|---|---|---|---|
-| 4.1 | 找服務 | 首頁浮動鈕或微服務輔助選單進入；用說的或打字描述需求，手機上的語意模型和關鍵字規則一起排序，找出對的市政服務；沒有對應的服務時建議撥 1999 | 無政府資料；服務清單來自城市通 App，「市民會怎麼說」的例句由團隊整理（`tool/semantic_search/phrases.json`） |
-| 4.2 | 輔助使用 | App 開任何微服務時自動注入輔助層：字級三段、高對比、左右手、可拖曳的浮動鈕、第一頁按返回直接關閉服務；設定存在 App，換服務也記得 | 無，為內部功能 |
-| 4.3 | 捷伴：無障礙路線 | 說要去哪（車站或地點名稱，可說縮寫，例如「北車」「榮總」），規劃有電梯的捷運路線，避開出發日排定保養的電梯，給唯一建議出口 | 臺北市資料大平臺：捷運出入口無障礙電梯與坡道座標、車站無障礙設施、電梯維修預排時程表、無障礙設施異常公告、站間行駛時間、轉乘步行時間（JSON／CSV，建置時抓取） |
-| 4.4 | 捷伴：電梯動線圖與語音陪伴 | 進站、出站都畫成由上往下的電梯動線示意圖；路上語音一步一步提醒，電梯壞了一鍵換路線 | 同 4.3（車站無障礙設施的電梯動線欄位） |
-| 4.5 | 捷伴：目的地與最後一段路 | 直接說醫院、圖書館、運動中心等地點；出站後提示無障礙斜坡道、人行道與當日施工 | 臺北市資料大平臺：公私立醫院、聯合醫院門診、公園、市圖分館、運動中心、機關學校聯絡資訊、就業服務處、無障礙斜坡道、人行道範圍、今日施工、公園無障礙出入口；內政部地名資料（data.gov.tw）；Wikidata（CC0）與 OpenStreetMap（ODbL）的地名別名 |
-| 4.6 | 捷伴：分享行程給家人（選用） | 產生只能看、不能改的家人連結，顯示到了哪一站；不存定位，6 小時後自動刪除 | 無，使用者自己產生的行程狀態 |
+#### 4.1 找服務
+首頁浮動鈕或微服務輔助選單進入。用說的或打字描述需求，手機上的語意模型和關鍵字規則一起排序，找出對的市政服務；沒有對應的服務時建議撥 1999。
+
+- **資料來源**：無政府資料。服務清單來自城市通 App；「市民會怎麼說」的例句由團隊整理（`tool/semantic_search/phrases.json`）。
+
+#### 4.2 輔助使用
+App 開任何微服務時自動注入輔助層：字級三段、高對比、左右手、可拖曳的浮動鈕，第一頁按返回直接關閉服務。設定存在 App，換服務也記得。
+
+- **資料來源**：無，為內部功能。
+
+#### 4.3 捷伴：無障礙路線
+說要去哪（車站或地點名稱，可說縮寫，例如「北車」「榮總」），規劃有電梯的捷運路線，避開出發日排定保養的電梯，給唯一建議出口。
+
+- **資料來源**：臺北市資料大平臺的捷運出入口無障礙電梯與坡道座標、車站無障礙設施、電梯維修預排時程表、無障礙設施異常公告、站間行駛時間、轉乘步行時間（JSON／CSV，建置時抓取）。
+
+#### 4.4 捷伴：電梯動線圖與語音陪伴
+進站、出站都畫成由上往下的電梯動線示意圖；路上用語音一步一步提醒，電梯壞了一鍵換路線。
+
+- **資料來源**：同 4.3（車站無障礙設施的電梯動線欄位）。
+
+#### 4.5 捷伴：目的地與最後一段路
+可以直接說醫院、圖書館、運動中心等地點；出站後提示無障礙斜坡道、人行道與當日施工。
+
+- **資料來源**：臺北市資料大平臺的公私立醫院、聯合醫院門診、公園、市圖分館、運動中心、機關學校聯絡資訊、就業服務處、無障礙斜坡道、人行道範圍、今日施工、公園無障礙出入口；內政部地名資料（data.gov.tw）；Wikidata（CC0）與 OpenStreetMap（ODbL）的地名別名。
+
+#### 4.6 捷伴：分享行程給家人（選用）
+產生只能看、不能改的家人連結，顯示到了哪一站；不存定位，6 小時後自動刪除。
+
+- **資料來源**：無，為使用者自己產生的行程狀態。
 
 <details>
 <summary>用到的 21 筆開放資料（名稱與連結）</summary>
@@ -182,7 +203,7 @@ VITE_PUBLIC_URL=<網頁正式網址，用來產生家人連結>
 | 語意搜尋 | Google EmbeddingGemma 2 Text 270M（文字向量模型，不是生成式 LLM）；int4 量化（QAT）；`.litertlm` 157 MB；LiteRT-LM（`flutter_edge_ai` 2.5.5 + `flutter_edge_ai_litertlm` 1.19.1）CPU 推論；Apache-2.0；[來源](https://huggingface.co/litert-community/embeddinggemma-2-text-270m-litert-lm)，修訂版 `9be6e8b90982095dc05c2bd162e4b954ee4dbac7` |
 | 語音辨識 | 手機系統元件：Android 用 Google 裝置端辨識（SODA，中文（台灣）語言包 `cmn-Hant-TW`）；iOS 用 Apple Speech 框架（`requiresOnDeviceRecognition`） |
 | 朗讀 | 手機系統語音（Android TTS／iOS AVSpeechSynthesizer），只用離線語音 |
-| 一般瀏覽器版（不在 App 內） | `Xenova/multilingual-e5-small`（transformers.js），只在電腦瀏覽器開網頁時使用 |
+| 瀏覽器版 | `Xenova/multilingual-e5-small`（transformers.js），只在電腦瀏覽器開網頁時使用，不打包進 App |
 
 **開發時**
 
@@ -215,6 +236,73 @@ VITE_PUBLIC_URL=<網頁正式網址，用來產生家人連結>
 - **資料時效**：開放資料在建置時打包，電梯保養排程需要定期重新建置（`npm run fetch:data`）才會更新；即時故障沒有開放資料。
 - **隱私**：聲音和輸入的文字都不離開手機；開發時沒有把使用者個資或金鑰提供給 AI。
 
+## 三、附錄：技術細節
+
+### A. 找服務的裝置端語意搜尋
+
+操作輔助層的「找服務」可以聽懂口語（「家裡水管爆了」「想帶狗出去透透氣」），不只比對關鍵字。
+**推論全程在手機上，不呼叫任何雲端模型，飛航模式可用。** 模型載入中、失敗，或不在 App 內時，自動退回原本的規則搜尋，使用者看不到錯誤。
+
+### B. 裝置端模型揭露
+
+- **模型名稱**：EmbeddingGemma 2 Text 270M（文字向量模型，不是生成式 LLM）
+- **版本**：`litert-community/embeddinggemma-2-text-270m-litert-lm`，修訂版 `9be6e8b90982095dc05c2bd162e4b954ee4dbac7`
+- **檔案**：`embeddinggemma-2-text-270m.litertlm`（164,626,432 位元組），SHA-256 `2d079ee2f6f066b1f368e8d7c819f55214eaef1d0513b312321901f30ab286fb`
+- **量化格式**：int4 per-channel（QAT，量化感知訓練），Transformer 與 Embeddings 皆是（出處：上述固定修訂版的模型卡 Quantization Scheme 欄，文字版）
+- **輸入長度**：向量用 `sentenceSimilarity` 任務，文件與問題同一顆模型、同一種用法；模型上限 1024 tokens，問題超過 200 字不送進模型
+- **推論框架**：`flutter_edge_ai` 2.5.5 ＋ `flutter_edge_ai_litertlm` 1.19.1（Google LiteRT-LM），CPU 推論
+- **來源 URL**：https://huggingface.co/litert-community/embeddinggemma-2-text-270m-litert-lm
+- **授權**：Apache-2.0：轉換版 repo 與基礎模型 [google/embeddinggemma-2](https://huggingface.co/google/embeddinggemma-2) 的 model card 都標示 `license: apache-2.0`、不需登入（2026-11-08 以 Hugging Face API 核對）。不是舊版 EmbeddingGemma 的 Gemma Terms of Use
+- **廠牌**：Google（非中國廠牌；未使用 Qwen、DeepSeek、BGE 等）
+
+**App 裡只有這一顆向量模型。** 捷運陪伴微服務（`assets/web/mrt/`）的語音指令與目的地語意搜尋也透過 `embed` handler（`lib/util/web_message_handler/embed_message_handler.dart`）共用同一個已載入的實例；網頁原本自帶的 multilingual-e5-small 不再打包進 App（只留給一般瀏覽器部署）。選它的原因（同一組盲測題目比較 e5）：語音指令意圖正確率 81% 對 64%；找服務前 3 名兩者平手；目的地 60 句少對 3 句（都是保守回空，沒有配錯）。加上能和找服務共用同一份已載入的模型，網頁不必再帶 130 MB 的 e5 與 14 MB 的 WASM。
+
+模型檔不進 git。取得：`bash tool/semantic_search/fetch_model.sh`（固定修訂版並驗證 SHA-256，會放到 `assets/models/`）。
+打包進 App 後，第一次啟動複製到 App 私有目錄再載入，不依賴執行時下載。
+
+### C. 語音辨識與朗讀（手機系統元件，不打包、不連雲端）
+
+**Android**
+- **語音辨識**：`SpeechRecognizer.createOnDeviceSpeechRecognizer`，Google 裝置端辨識（SODA，由 Android System Intelligence 提供）。
+- **語言包**：中文（台灣）`cmn-Hant-TW` v3056，約 56 MB。手機沒有時，App 呼叫 `SpeechRecognizer.triggerModelDownload`（Android 13+）叫出系統下載視窗，下載一次（需網路）之後離線可用。
+- **朗讀**：Android 系統 TTS，只選已安裝、不需網路的語音。
+- **呼叫方式**：`speech_to_text` 7.5.0（BSD-3-Clause），`onDevice: true`，語言標籤一律送 `cmn-Hant-TW`（`lib/util/speech/voice_input.dart`）；朗讀用 `flutter_tts` 4.2.5（MIT，`lib/util/web_message_handler/tts_message_handler.dart`）。
+- **不會做的事**：不退回雲端辨識，沒有語言包就請使用者打字或下載；沒有離線語音就回錯誤，不改用雲端語音。
+- 實機驗證（2026-11-08，Xiaomi 2602EPTC0G、Android 16、飛航模式）：logcat 顯示 `SodaSpeechRecognizer: Offline recognizer - start detection`，說「台北車站」辨識成功。
+
+**iOS**
+- 走同一個 `speech_to_text`／`flutter_tts` 介面：辨識用 Apple Speech 框架並設定 `requiresOnDeviceRecognition = true`（只在手機上辨識，不送到 Apple 伺服器；裝置不支援時回錯誤，不改用雲端），語言包由 iOS 系統管理；朗讀用 `AVSpeechSynthesizer` 的系統語音。
+
+### D. 找服務運作方式
+
+1. 每個服務有團隊整理的「市民會怎麼說」例句（`tool/semantic_search/phrases.json`，不是官方資料），第一次啟動時在背景轉成向量並快取（快取鍵＝服務清單與例句＋模型版本＋用法）。
+2. 使用者說一句話 → 網頁送 `service_rank` 給 App → App 回每個服務的相似度 → `tp-a11y.js` 的 `mergeRanking` 與規則分數合併排序。
+3. **畫面只有一份（Flutter）**：首頁右下角的「找服務」浮動鈕，以及微服務網頁輔助選單裡的「找服務」（網頁會送 `open_find_service` 請 App 開同一個頁面），都是 `lib/page/find_service/`。網頁內建的搜尋頁只在一般瀏覽器（桌面開發）或舊版 App 沒回應時當備援。
+   規則搜尋與合併邏輯目前在 JS 與 Dart 各有一份，以 `tool/semantic_search/parity.json`（JS 算出的標準答案）逐題比對防止漂移；改任一邊後執行 `node tool/semantic_search/make_parity.mjs` 並讓兩邊測試通過。
+4. App 的 21 個服務全部參與；沒有入口的服務（`destinationUrl` 為空）標示「還沒開通」，按鈕改為撥 1999。
+
+### E. 量測（`tool/semantic_search/`）
+
+- 題目：`queries.json`（30 題，定參數時看過）、`queries_holdout.json`（22 題，參數定案後才量）。
+- 重現：`bash tool/semantic_search/run_eval.sh`（需要 arm64 Android 裝置或模擬器）；基準：`node tool/semantic_search/baseline.mjs`。
+- 結果與限制見 `tool/semantic_search/semantic-result.json`；`scores.json` 是模擬器上真模型算出的原始分數。
+
+### F. 新增的第三方套件
+
+| 套件 | 版本 | 授權 | 用途 |
+|---|---|---|---|
+| flutter_edge_ai | 2.5.5（寫死） | MIT | 裝置端推論主套件 |
+| flutter_edge_ai_litertlm | 1.19.1（寫死） | MIT | LiteRT-LM 引擎；建置時從 GitHub releases 下載原生函式庫並驗證 SHA-256 |
+| path_provider | 2.1.6（寫死） | BSD-3 | 快取檔位置（原本就是間接相依） |
+| background_downloader、connectivity_plus（＋ platform_interface）、genai_primitives、json_schema_builder、mutex | 見 `pubspec.lock` | BSD-3 | `flutter_edge_ai` 的間接相依 |
+| large_file_handler | 0.5.2 | MIT | 把 165 MB 模型從 asset 串流複製到私有目錄 |
+| decimal、rational | 見 `pubspec.lock` | Apache-2.0 | 間接相依 |
+| nm | 0.5.0 | **MPL-2.0** | 間接相依（檔案層級的 copyleft，與 AGPL-3.0 專案可並用，已標註） |
+
+### G. 平台需求
+
+Android：`minSdk` 改為 30、ABI 限 `arm64-v8a`（LiteRT 的要求；不支援 Android 10 以下）。iOS：`flutter_edge_ai_litertlm` 同樣支援 iOS（dart:ffi 呼叫 LiteRT-LM），語音用 Apple Speech 框架與 AVSpeechSynthesizer。比賽期間不 `pub upgrade`。
+
 ## 授權（AGPL-3.0）
 
 本作品依競賽須知「智慧財產聲明」以 AGPL-3.0 授權，並無償、不可撤銷授權主辦單位及其所屬機關使用。全文見 [LICENSE](LICENSE)。本專案修改自臺北市政府 [taipei-doit/TownPass](https://github.com/taipei-doit/TownPass)（GPL-3.0），GPL-3.0 第 13 條允許與 AGPL-3.0 作品結合散布；原作者著作權標示保留。
@@ -236,112 +324,3 @@ Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License
 along with this program. If not, see <https://www.gnu.org/licenses/>.
 ```
-
-裝置端模型、語音與第三方套件的完整揭露，見下方「找服務：裝置端語意搜尋」各節。
-
----
-
-# What is Town Pass?
-
-Town Pass is an open-source project developed by the Taipei City Government. With the growth of smart cities, the demand for digitalization in city management and citizen services continues to rise. As we enter a new digital era, our goal is to involve citizens in the process, combining third-party expertise and innovation to make digital life in Taipei more convenient.
-
-Town Pass is not just an application; it is an open community project. Through open-source, every citizen can participate in the ideation, development, and optimization of the application. This not only enhances citizen engagement and satisfaction but also leverages collective intelligence to continuously improve the application, making it truly serve the people. Furthermore, we hope that various municipalities can widely adopt the open-source framework of Town Pass, integrate it with their existing municipal service systems, and quickly have their own applications to enhance digital governance.
-
-Open source is a key driver of technological progress and social development. Through open-source, Town Pass will become an ever-evolving platform, attracting developers from all backgrounds to contribute. We welcome experts to submit code, report issues, provide suggestions, and even develop new features and creative ideas, working together to perfect Town Pass as we advance toward a smart city.
-
-# Getting Started
-
-We highly recommend to read through our [document](https://tpe-guideline.web.app/en/docs/) for more detail.
-
-Here are some quick setup guide.
-
-## Requirement
-
-- [Flutter](https://docs.flutter.dev/get-started/install) or [FVM](https://fvm.app/documentation/getting-started/installation)
-- [XCode](https://developer.apple.com/xcode/) (for iOS)
-- [Android SDK](https://developer.android.com/studio/index.html) (for Android, with or without Android Studio)
-
-## Build the Project
-
-1. Get the packages project needed:
-
-   ``` bash
-   flutter pub get
-   ```
-
-2. Generate additional needed dart code for the project.
-
-   ``` bash
-   dart run build_runner build
-   ```
-
-3. You are all set now, Run the project from your IDE or the through the command line:
-
-   ``` bash
-   flutter run
-   ```
-
-# 找服務：裝置端語意搜尋（隊伍新增）
-
-操作輔助層的「找服務」可以聽懂口語（「家裡水管爆了」「想帶狗出去透透氣」），不只比對關鍵字。
-**推論全程在手機上，不呼叫任何雲端模型，飛航模式可用。** 模型載入中、失敗，或不在 App 內時，自動退回原本的規則搜尋，使用者看不到錯誤。
-
-## 裝置端 AI 揭露
-
-| 項目 | 內容 |
-|---|---|
-| 模型名稱 | EmbeddingGemma 2 Text 270M（文字向量模型，不是生成式 LLM） |
-| 版本 | `litert-community/embeddinggemma-2-text-270m-litert-lm`，修訂版 `9be6e8b90982095dc05c2bd162e4b954ee4dbac7` |
-| 檔案 | `embeddinggemma-2-text-270m.litertlm`（164,626,432 位元組），SHA-256 `2d079ee2f6f066b1f368e8d7c819f55214eaef1d0513b312321901f30ab286fb` |
-| 量化格式 | int4 per-channel（QAT，量化感知訓練），Transformer 與 Embeddings 皆是（出處：上述固定修訂版的模型卡 Quantization Scheme 欄，文字版） |
-| 輸入長度 | 向量用 `sentenceSimilarity` 任務，文件與問題同一顆模型、同一種用法；模型上限 1024 tokens，問題超過 200 字不送進模型 |
-| 推論框架 | `flutter_edge_ai` 2.5.5 ＋ `flutter_edge_ai_litertlm` 1.19.1（Google LiteRT-LM），CPU 推論 |
-| 來源 URL | https://huggingface.co/litert-community/embeddinggemma-2-text-270m-litert-lm |
-| 授權 | Apache-2.0：轉換版 repo 與基礎模型 [google/embeddinggemma-2](https://huggingface.co/google/embeddinggemma-2) 的 model card 都標示 `license: apache-2.0`、不需登入（2026-11-08 以 Hugging Face API 核對）。不是舊版 EmbeddingGemma 的 Gemma Terms of Use |
-| 廠牌 | Google（非中國廠牌；未使用 Qwen、DeepSeek、BGE 等） |
-
-**App 裡只有這一顆向量模型。** 捷運陪伴微服務（`assets/web/mrt/`）的語音指令與目的地語意搜尋也透過 `embed` handler（`lib/util/web_message_handler/embed_message_handler.dart`）共用同一個已載入的實例；網頁原本自帶的 multilingual-e5-small 不再打包進 App（只留給一般瀏覽器部署）。選它的原因（同一組盲測題目比較 e5）：語音指令意圖正確率 81% 對 64%；找服務前 3 名兩者平手；目的地 60 句少對 3 句（都是保守回空，沒有配錯）。加上能和找服務共用同一份已載入的模型，網頁不必再帶 130 MB 的 e5 與 14 MB 的 WASM。
-
-**語音辨識與朗讀（手機系統元件，不打包、不連雲端）**
-
-| 項目 | 語音辨識（用講的） | 朗讀（唸給我聽） |
-|---|---|---|
-| 元件 | Android `SpeechRecognizer.createOnDeviceSpeechRecognizer`：Google 裝置端辨識（SODA，Android System Intelligence 提供） | Android 系統 TTS（`flutter_tts` 4.2.5（MIT）），只選已安裝、不需網路的語音 |
-| 語言包 | 中文（台灣）`cmn-Hant-TW` v3056，約 56 MB；手機沒有時由 App 呼叫 `SpeechRecognizer.triggerModelDownload`（Android 13+）叫出系統下載視窗，下載一次（需網路），之後離線可用 | 系統內建語音 |
-| 呼叫方式 | `speech_to_text` 7.5.0（BSD-3-Clause），`onDevice: true`；語言標籤一律送 `cmn-Hant-TW`（`lib/util/speech/voice_input.dart`） | `lib/util/web_message_handler/tts_message_handler.dart` |
-| 不會做的事 | 不退回雲端辨識；沒有語言包就請使用者打字或下載 | 沒有離線語音就回錯誤，不改用雲端語音 |
-
-實機驗證（2026-11-08，Xiaomi 2602EPTC0G、Android 16、飛航模式）：logcat 顯示 `SodaSpeechRecognizer: Offline recognizer - start detection`，說「台北車站」辨識成功。
-
-iOS 走同一個 `speech_to_text`／`flutter_tts` 介面：辨識用 Apple Speech 框架並設定 `requiresOnDeviceRecognition = true`（只在手機上辨識，不送到 Apple 伺服器；裝置不支援時回錯誤，不改用雲端），語言包由 iOS 系統管理；朗讀用 `AVSpeechSynthesizer` 的系統語音。
-
-模型檔不進 git。取得：`bash tool/semantic_search/fetch_model.sh`（固定修訂版並驗證 SHA-256，會放到 `assets/models/`）。
-打包進 App 後，第一次啟動複製到 App 私有目錄再載入，不依賴執行時下載。
-
-## 運作方式
-
-1. 每個服務有團隊整理的「市民會怎麼說」例句（`tool/semantic_search/phrases.json`，不是官方資料），第一次啟動時在背景轉成向量並快取（快取鍵＝服務清單與例句＋模型版本＋用法）。
-2. 使用者說一句話 → 網頁送 `service_rank` 給 App → App 回每個服務的相似度 → `tp-a11y.js` 的 `mergeRanking` 與規則分數合併排序。
-3. **畫面只有一份（Flutter）**：首頁右下角的「找服務」浮動鈕，以及微服務網頁輔助選單裡的「找服務」（網頁會送 `open_find_service` 請 App 開同一個頁面），都是 `lib/page/find_service/`。網頁內建的搜尋頁只在一般瀏覽器（桌面開發）或舊版 App 沒回應時當備援。
-   規則搜尋與合併邏輯目前在 JS 與 Dart 各有一份，以 `tool/semantic_search/parity.json`（JS 算出的標準答案）逐題比對防止漂移；改任一邊後執行 `node tool/semantic_search/make_parity.mjs` 並讓兩邊測試通過。
-4. App 的 21 個服務全部參與；沒有入口的服務（`destinationUrl` 為空）標示「還沒開通」，按鈕改為撥 1999。
-
-## 量測（`tool/semantic_search/`）
-
-- 題目：`queries.json`（30 題，定參數時看過）、`queries_holdout.json`（22 題，參數定案後才量）。
-- 重現：`bash tool/semantic_search/run_eval.sh`（需要 arm64 Android 裝置或模擬器）；基準：`node tool/semantic_search/baseline.mjs`。
-- 結果與限制見 `tool/semantic_search/semantic-result.json`；`scores.json` 是模擬器上真模型算出的原始分數。
-
-## 第三方套件（新增）
-
-| 套件 | 版本 | 授權 | 用途 |
-|---|---|---|---|
-| flutter_edge_ai | 2.5.5（寫死） | MIT | 裝置端推論主套件 |
-| flutter_edge_ai_litertlm | 1.19.1（寫死） | MIT | LiteRT-LM 引擎；建置時從 GitHub releases 下載原生函式庫並驗證 SHA-256 |
-| path_provider | 2.1.6（寫死） | BSD-3 | 快取檔位置（原本就是間接相依） |
-| background_downloader、connectivity_plus（＋ platform_interface）、genai_primitives、json_schema_builder、mutex | 見 `pubspec.lock` | BSD-3 | `flutter_edge_ai` 的間接相依 |
-| large_file_handler | 0.5.2 | MIT | 把 165 MB 模型從 asset 串流複製到私有目錄 |
-| decimal、rational | 見 `pubspec.lock` | Apache-2.0 | 間接相依 |
-| nm | 0.5.0 | **MPL-2.0** | 間接相依（檔案層級的 copyleft，與 AGPL-3.0 專案可並用，已標註） |
-
-Android：`minSdk` 改為 30、ABI 限 `arm64-v8a`（LiteRT 的要求；不支援 Android 10 以下）。iOS：`flutter_edge_ai_litertlm` 同樣支援 iOS（dart:ffi 呼叫 LiteRT-LM），語音用 Apple Speech 框架與 AVSpeechSynthesizer。比賽期間不 `pub upgrade`。
