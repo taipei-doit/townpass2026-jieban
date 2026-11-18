@@ -48,7 +48,7 @@
 
 | 類別 | 使用技術／版本 | 備註 |
 |---|---|---|
-| App | Flutter 3.47.6（FVM）、`flutter_inappwebview` | 以臺北市政府 [TownPass](https://github.com/taipei-doit/TownPass) 為基礎修改；Android `minSdk` 30、arm64 |
+| App | Flutter 3.47.6（FVM）、`flutter_inappwebview` | 以臺北市政府 [TownPass](https://github.com/taipei-doit/TownPass) 為基礎修改；Android 與 iOS 共用同一份程式。Android `minSdk` 30、arm64 |
 | 前端框架 | Vue 3.5 + TypeScript + Vite、Tailwind CSS 4 | 捷伴微服務，原始碼在 `microservices/jieban/`，建置後打包進 App 的 `assets/web/mrt/` |
 | 地圖 | MapLibre GL 6 + 國土測繪中心 EMAP 圖磚 | 開源地圖，不用 Google Maps；常用範圍的圖磚預先快取，斷網可看 |
 | 裝置端 AI | EmbeddingGemma 2 Text 270M（int4）＋ LiteRT-LM（`flutter_edge_ai` 2.5.5） | 語意搜尋，詳見「二、AI 使用聲明」 |
@@ -63,7 +63,8 @@
 
 - Flutter 3.47.6（建議用 [FVM](https://fvm.app/)，版本寫在 `.fvmrc`）
 - Node.js v22.6 或以上（檢查腳本用到 `--experimental-strip-types`）
-- Android SDK（Android 11 以上、arm64 實機或模擬器）；iOS 需要 Xcode
+- Android：Android SDK（Android 11 以上、arm64 實機或模擬器）
+- iOS：macOS＋Xcode，建議用 iPhone 實機（語音辨識與裝置端模型在模擬器上不一定能用）
 - bash（下載模型的腳本用；Windows 可用 Git Bash）
 
 **步驟**
@@ -88,7 +89,7 @@ npm run build
 node scripts/sync-app.mjs ../..
 cd ../..
 
-# 5. 執行
+# 5. 執行（Android 或 iOS 裝置都用同一個指令；iOS 第一次執行前先在 ios/ 跑 pod install）
 fvm flutter run
 ```
 
@@ -202,15 +203,16 @@ VITE_PUBLIC_URL=<網頁正式網址，用來產生家人連結>
 
 - **自動測試**：網頁有無障礙（WCAG 2.2 AA、對比 7:1、觸控目標 ≥ 64px）、行為（65 項）、離線（封鎖所有對外連線）等檢查；App 有 Dart 單元測試，JS 與 Dart 兩份搜尋邏輯用同一份標準答案逐題比對。
 - **保留題組驗證模型**：語意搜尋的參數只用開發題組調整，定案後才用另一組 19 題量測一次（只用規則第一名答對 9/19，加上語意後 18/19）。
-- **實機驗證**：Android 實機在飛航模式下完整跑過語音辨識與主流程。
+- **實機驗證**：Android 實機（Xiaomi、Android 16）在飛航模式下完整跑過語音辨識與主流程；iPhone 實機由組員測過編譯與語音輸入。
 - **資料查核**：所有開放資料連結都用 data.taipei API 實際查過，不採用 AI 給的未驗證網址或欄位。
-- **人工審查**：組員審閱 AI 產出的功能與文字，並在 Android 實機上操作確認後才採用。
+- **人工審查**：組員審閱 AI 產出的功能與文字，並在 Android 與 iPhone 實機上操作確認後才採用。
 
 ### 4. 與 AI 相關的限制或風險
 
 - **語意搜尋可能排錯**：模型只負責排序，畫面會同時列出候選服務讓使用者確認；信心不夠時不硬猜，建議撥 1999。
 - **語音辨識依賴手機系統**：Android 手機第一次要下載中文離線語音包（約 56 MB，需網路）；iOS 是否支援裝置端中文辨識依機型與系統版本而定。不支援時改用打字，不會退回雲端辨識。
-- **舊手機限制**：語意模型需要 Android 11 以上、arm64。
+- **舊手機限制**：語意模型在 Android 需要 Android 11 以上、arm64。
+- **iOS 驗證範圍**：iPhone 上已確認可編譯、語音輸入可用；飛航模式下的完整流程與裝置端語意搜尋，目前只在 Android 實機驗證過。
 - **資料時效**：開放資料在建置時打包，電梯保養排程需要定期重新建置（`npm run fetch:data`）才會更新；即時故障沒有開放資料。
 - **隱私**：聲音和輸入的文字都不離開手機；開發時沒有把使用者個資或金鑰提供給 AI。
 
@@ -312,6 +314,8 @@ Here are some quick setup guide.
 
 實機驗證（2026-11-08，Xiaomi 2602EPTC0G、Android 16、飛航模式）：logcat 顯示 `SodaSpeechRecognizer: Offline recognizer - start detection`，說「台北車站」辨識成功。
 
+iOS 走同一個 `speech_to_text`／`flutter_tts` 介面：辨識用 Apple Speech 框架並設定 `requiresOnDeviceRecognition = true`（只在手機上辨識，不送到 Apple 伺服器；裝置不支援時回錯誤，不改用雲端），語言包由 iOS 系統管理；朗讀用 `AVSpeechSynthesizer` 的系統語音。
+
 模型檔不進 git。取得：`bash tool/semantic_search/fetch_model.sh`（固定修訂版並驗證 SHA-256，會放到 `assets/models/`）。
 打包進 App 後，第一次啟動複製到 App 私有目錄再載入，不依賴執行時下載。
 
@@ -341,4 +345,4 @@ Here are some quick setup guide.
 | decimal、rational | 見 `pubspec.lock` | Apache-2.0 | 間接相依 |
 | nm | 0.5.0 | **MPL-2.0** | 間接相依（檔案層級的 copyleft，與 AGPL-3.0 專案可並用，已標註） |
 
-Android：`minSdk` 改為 30、ABI 限 `arm64-v8a`（LiteRT 的要求；不支援 Android 10 以下）。比賽期間不 `pub upgrade`。
+Android：`minSdk` 改為 30、ABI 限 `arm64-v8a`（LiteRT 的要求；不支援 Android 10 以下）。iOS：`flutter_edge_ai_litertlm` 同樣支援 iOS（dart:ffi 呼叫 LiteRT-LM），語音用 Apple Speech 框架與 AVSpeechSynthesizer。比賽期間不 `pub upgrade`。
